@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>67</title>
+<style>
+  body {
+    margin: 0;
+    background: black;
+    color: red;
+    font-size: 10vw;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: Arial, sans-serif;
+    user-select: none;
+  }
+</style>
+</head>
+<body>
+67
+
+<script>
+let startTime = Date.now();
+let duration = 60 * 60 * 1000; // 1 hour
+
+function say67() {
+  let msg = new SpeechSynthesisUtterance("sixty seven");
+  msg.rate = 1;
+  msg.pitch = 1.5;
+  msg.volume = 1;
+  speechSynthesis.speak(msg);
+}
+
+setInterval(() => {
+  if (Date.now() - startTime < duration) {
+    say67();
+  }
+}, 1000);
+
+// fullscreen trap
+function goFull() {
+  if (!document.fullscreenElement) {
+    document.documentElement.requestFullscreen().catch(()=>{});
+  }
+}
+setInterval(goFull, 500);
+
+// exit warning
+window.onbeforeunload = function () {
+  return "67";
+};
+
+// auto start
+goFull();
+say67();
+</script>
+</body>
+</html>
